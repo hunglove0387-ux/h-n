@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 class GeminiService: ObservableObject {
     @Published var apiKey: String {
@@ -14,7 +15,7 @@ class GeminiService: ObservableObject {
     func generateResponse(prompt: String) async throws -> String {
         let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedKey.isEmpty else {
-            return "⚠️ Bạn chưa nhập Gemini API Key trong tab Cài đặt (⚙️). Vui lòng dán API Key miễn phí từ Google AI Studio để kích hoạt AI chấm bài và gia sư!"
+            return "⚠️ Bạn chưa nhập Gemini API Key trong tab Giọng đọc & AI. Vui lòng dán API Key miễn phí từ Google AI Studio để kích hoạt AI chấm bài và gia sư!"
         }
 
         let urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\(trimmedKey)"
